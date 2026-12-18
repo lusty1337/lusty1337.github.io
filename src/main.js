@@ -89,8 +89,19 @@ if (pricingReveal) {
     }
 }
 
-// шрифты догружаются и сдвигают вёрстку — пересчитываем точки триггеров
-window.addEventListener('load', () => ScrollTrigger.refresh());
+// шрифты догружаются и сдвигают вёрстку - пересчитываем точки триггеров.
+// если зашли сразу по якорю вроде /about/#music, доводим прокрутку после пересчёта,
+// иначе секция может остаться под сгибом или невидимой
+window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+    if (location.hash.length > 1) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) {
+            target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            ScrollTrigger.refresh();
+        }
+    }
+});
 
 // то же самое после смены языка: текст другой длины меняет высоту секций,
 // и старые точки срабатывания оказываются мимо
